@@ -6,9 +6,13 @@ import { eq } from "drizzle-orm";
 import { toCsv, csvResponse } from "@/lib/csv";
 import { formatDateTime } from "@/lib/format";
 
+import { ROLE_SUPERVISOR } from "@/lib/constants";
+
 export async function GET() {
   const session = await auth();
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (session.user.maxRoleId < ROLE_SUPERVISOR)
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const rows = await db
     .select({

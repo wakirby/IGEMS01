@@ -6,9 +6,13 @@ import { inArray } from "drizzle-orm";
 import { computeSla, worstSlaState } from "@/lib/sla";
 import type { SlaState } from "@/lib/types";
 
+import { ROLE_IT_STAFF } from "@/lib/constants";
+
 export async function GET() {
   const session = await auth();
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (session.user.maxRoleId < ROLE_IT_STAFF)
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const openTickets = await db
     .select({
