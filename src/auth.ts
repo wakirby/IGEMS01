@@ -13,6 +13,12 @@ declare module "next-auth" {
   }
 }
 
+declare module "next-auth/jwt" {
+  interface JWT {
+    employeeId?: string;
+  }
+}
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
     MicrosoftEntraID({
@@ -98,13 +104,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
       if (!emp) {
         // Employee not found — return minimal session, middleware will redirect
-        session.user = {
+        const minimalUser: SessionUser = {
           id: 0,
           displayName: session.user.name ?? "Unknown",
           email: session.user.email ?? null,
           departmentId: null,
           maxRoleId: 1,
         };
+        session.user = minimalUser;
         return session;
       }
 
@@ -116,13 +123,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
       const maxRoleId = (roleRow?.maxRoleId ?? 1) as RoleId;
 
-      session.user = {
+      const sessionUser: SessionUser = {
         id: emp.id,
         displayName: emp.displayName,
         email: emp.email,
         departmentId: emp.departmentId,
         maxRoleId,
       };
+      session.user = sessionUser;
 
       return session;
     },

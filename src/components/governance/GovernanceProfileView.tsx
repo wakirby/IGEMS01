@@ -48,7 +48,7 @@ export function GovernanceProfileView({ profile }: GovernanceProfileViewProps) {
           <ListSection title="Equipment" items={profile.equipment} />
           <ListSection
             title="Shared Folders"
-            items={profile.sharedFolders.map((f) => `${f.folderId} (${f.access})`)}
+            items={profile.sharedFolders.map((f) => `${f.path} (${f.permissions})`)}
           />
           <ListSection title="Distribution Lists" items={profile.distributionLists} />
         </div>

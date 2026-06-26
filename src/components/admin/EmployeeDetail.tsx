@@ -25,7 +25,7 @@ export function EmployeeDetail({ employee }: EmployeeDetailProps) {
               </h2>
               <p className="text-[var(--text-sm)] text-[var(--color-text-muted)]">{employee.email}</p>
             </div>
-            <Badge kind="status" value={employee.status.toLowerCase()} />
+            <Badge kind="employee" value={employee.status.toLowerCase()} />
           </div>
 
           <dl className="grid grid-cols-2 gap-x-[var(--space-6)] gap-y-[var(--space-2)]">

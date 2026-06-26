@@ -36,7 +36,7 @@ export function AssetAssignModal({ assetId, employees }: AssetAssignModalProps) 
     <>
       <Button onClick={() => setOpen(true)}>Assign Asset</Button>
       {open && (
-        <Modal title="Assign Asset" onClose={() => setOpen(false)}>
+        <Modal open={open} title="Assign Asset" onClose={() => setOpen(false)}>
           <form onSubmit={handleSubmit} className="flex flex-col gap-[var(--space-4)]">
             {error && <p className="text-[var(--text-sm)] text-[var(--color-danger)]">{error}</p>}
             <FormField

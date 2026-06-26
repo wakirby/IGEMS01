@@ -40,7 +40,7 @@ export default async function EditGovernancePage({ params }: { params: Promise<{
               label="Status"
               name="status"
               type="select"
-              defaultValue={profile.status}
+              defaultValue={profile.status ?? "draft"}
               options={[
                 { value: "draft", label: "Draft" },
                 { value: "active", label: "Active" },
