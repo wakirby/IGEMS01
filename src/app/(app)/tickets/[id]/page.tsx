@@ -6,7 +6,7 @@ import {
   tickets, ticketComments, ticketCategories, ticketPriorities,
   ticketStatuses, employees, ticketAssignments,
 } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { TicketDetail } from "@/components/tickets/TicketDetail";
 import { TicketCommentList } from "@/components/tickets/TicketCommentList";
 import { TicketCommentForm } from "@/components/tickets/TicketCommentForm";
@@ -93,10 +93,15 @@ export default async function TicketDetailPage({
     .where(eq(ticketComments.ticketId, Number(id)))
     .orderBy(ticketComments.createdAt);
 
-  const authorIds = [...new Set(comments.map((c) => c.authorId).filter(Boolean) as number[])];
+  const authorIds = Array.from(
+    new Set(comments.map((c) => c.authorId).filter(Boolean) as number[])
+  );
   const authorMap: Record<number, string> = {};
   if (authorIds.length > 0) {
-    const authorRows = await db.select({ id: employees.id, displayName: employees.displayName }).from(employees).where(eq(employees.id, authorIds[0]!));
+    const authorRows = await db
+      .select({ id: employees.id, displayName: employees.displayName })
+      .from(employees)
+      .where(inArray(employees.id, authorIds));
     authorRows.forEach((a) => { authorMap[a.id] = a.displayName; });
   }
 

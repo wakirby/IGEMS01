@@ -15,7 +15,7 @@ export async function GET() {
       empName: employees.displayName,
       checklistName: offboardingChecklists.name,
       status: employeeOffboarding.status,
-      plannedLastDay: employeeOffboarding.plannedLastDay,
+      plannedLastDay: employeeOffboarding.departureDate,
     })
     .from(employeeOffboarding)
     .leftJoin(employees, eq(employees.id, employeeOffboarding.employeeId))

@@ -17,7 +17,7 @@ export default async function LookupsPage() {
     db.select({ id: ticketPriorities.id, name: ticketPriorities.name, isActive: ticketPriorities.isActive }).from(ticketPriorities),
     db.select({ id: userRoles.id, name: userRoles.name, isActive: userRoles.isActive }).from(userRoles),
     db.select({ id: departments.id, name: departments.name, isActive: departments.isActive }).from(departments),
-    db.select({ id: jobTitles.id, name: jobTitles.name, isActive: jobTitles.isActive }).from(jobTitles),
+    db.select({ id: jobTitles.id, name: jobTitles.title, isActive: jobTitles.isActive }).from(jobTitles),
     db.select({ id: locations.id, name: locations.name, isActive: locations.isActive }).from(locations),
     db.select({ id: equipmentCatalog.id, name: equipmentCatalog.name, isActive: equipmentCatalog.isActive }).from(equipmentCatalog),
     db.select({ id: softwareCatalog.id, name: softwareCatalog.name, isActive: softwareCatalog.isActive }).from(softwareCatalog),

@@ -36,8 +36,8 @@ export async function createAsset(formData: FormData): Promise<void> {
     serialNumber: parsed.data.serialNumber,
     locationId: parsed.data.locationId,
     isRemote: parsed.data.isRemote ? 1 : 0,
-    purchaseDate: parsed.data.purchaseDate,
-    warrantyExpires: parsed.data.warrantyExpires,
+    purchaseDate: parsed.data.purchaseDate ? new Date(parsed.data.purchaseDate) : undefined,
+    warrantyExpires: parsed.data.warrantyExpires ? new Date(parsed.data.warrantyExpires) : undefined,
     notes: parsed.data.notes,
     status: "Available",
   });
@@ -64,7 +64,7 @@ export async function assignAsset(formData: FormData): Promise<{ ok: boolean; er
     assetId: parsed.data.assetId,
     employeeId: parsed.data.employeeId,
     assignedBy: user.id,
-    assignedDate: new Date().toISOString().slice(0, 10),
+    assignedDate: new Date(),
     isRemoteDeployment: parsed.data.isRemoteDeployment ? 1 : 0,
     remoteLocationNotes: parsed.data.remoteLocationNotes,
     notes: parsed.data.notes,
@@ -94,7 +94,7 @@ export async function returnAsset(formData: FormData): Promise<{ ok: boolean; er
   if (!assignment) return { ok: false, error: "Assignment not found" };
 
   await db.update(assetAssignments).set({
-    returnedDate: new Date().toISOString().slice(0, 10),
+    returnedDate: new Date(),
   }).where(eq(assetAssignments.id, parsed.data.assignmentId));
 
   await db.update(assets).set({ status: "Available" }).where(eq(assets.id, assignment.assetId));

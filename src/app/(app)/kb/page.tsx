@@ -35,7 +35,7 @@ export default async function KbPage({
     .where(conditions.length > 0 ? and(...conditions) : undefined)
     .limit(50);
 
-  const categoryIds = [...new Set(rows.map((r) => r.categoryId).filter(Boolean) as number[])];
+  const categoryIds = Array.from(new Set(rows.map((r) => r.categoryId).filter(Boolean) as number[]));
   const catMap: Record<number, string> = {};
   if (categoryIds.length > 0) {
     const cats = await db.select({ id: kbCategories.id, name: kbCategories.name }).from(kbCategories);

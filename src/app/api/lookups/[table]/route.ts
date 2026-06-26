@@ -18,7 +18,7 @@ async function fetchLookup(table: TableKey) {
     case "ticket_statuses": return db.select({ id: ticketStatuses.id, value: ticketStatuses.name }).from(ticketStatuses).where(eq(ticketStatuses.isActive, 1));
     case "user_roles": return db.select({ id: userRoles.id, value: userRoles.name }).from(userRoles).where(eq(userRoles.isActive, 1));
     case "departments": return db.select({ id: departments.id, value: departments.name }).from(departments).where(eq(departments.isActive, 1));
-    case "job_titles": return db.select({ id: jobTitles.id, value: jobTitles.name }).from(jobTitles).where(eq(jobTitles.isActive, 1));
+    case "job_titles": return db.select({ id: jobTitles.id, value: jobTitles.title }).from(jobTitles).where(eq(jobTitles.isActive, 1));
     case "locations": return db.select({ id: locations.id, value: locations.name }).from(locations).where(eq(locations.isActive, 1));
     case "equipment_catalog": return db.select({ id: equipmentCatalog.id, value: equipmentCatalog.name }).from(equipmentCatalog).where(eq(equipmentCatalog.isActive, 1));
     case "software_catalog": return db.select({ id: softwareCatalog.id, value: softwareCatalog.name }).from(softwareCatalog).where(eq(softwareCatalog.isActive, 1));
