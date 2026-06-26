@@ -1,0 +1,422 @@
+/**
+ * IGEMS Design Tokens
+ * -------------------------------------------------------------------------
+ * Single source of truth for all design primitives. Consumed by Tailwind v4
+ * (@theme inline) and directly via var() in component CSS.
+ *
+ * Color model:
+ *   :root                                -> light mode (default)
+ *   .dark                                -> explicit dark mode (theme toggle)
+ *   @media (prefers-color-scheme: dark)  -> OS preference when no .dark class
+ *
+ * Only color tokens flip between modes. Typography, spacing, radius, shadow,
+ * and z-index are mode-invariant and declared once in :root.
+ * -------------------------------------------------------------------------
+ */
+
+:root {
+  /* ===================================================================
+   * TYPOGRAPHY (mode-invariant)
+   * =================================================================== */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas",
+    "Liberation Mono", monospace;
+
+  /* size / line-height pairs */
+  --text-xs: 0.75rem;       /* 12px */
+  --leading-xs: 1rem;       /* 16px */
+  --text-sm: 0.875rem;      /* 14px */
+  --leading-sm: 1.25rem;    /* 20px */
+  --text-base: 1rem;        /* 16px */
+  --leading-base: 1.5rem;   /* 24px */
+  --text-lg: 1.125rem;      /* 18px */
+  --leading-lg: 1.75rem;    /* 28px */
+  --text-xl: 1.25rem;       /* 20px */
+  --leading-xl: 1.75rem;    /* 28px */
+  --text-2xl: 1.5rem;       /* 24px */
+  --leading-2xl: 2rem;      /* 32px */
+  --text-3xl: 1.875rem;     /* 30px */
+  --leading-3xl: 2.25rem;   /* 36px */
+  --text-4xl: 2.25rem;      /* 36px */
+  --leading-4xl: 2.5rem;    /* 40px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ===================================================================
+   * SPACING (4px base scale, mode-invariant)
+   * =================================================================== */
+  --space-1: 0.25rem;   /* 4px  */
+  --space-2: 0.5rem;    /* 8px  */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* ===================================================================
+   * RADIUS (mode-invariant)
+   * =================================================================== */
+  --radius-sm: 0.25rem;   /* 4px  */
+  --radius-md: 0.375rem;  /* 6px  */
+  --radius-lg: 0.5rem;    /* 8px  */
+  --radius-xl: 0.75rem;   /* 12px */
+  --radius-full: 9999px;
+
+  /* ===================================================================
+   * SHADOW (tuned for dark UI; subtle in light mode)
+   * =================================================================== */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.10), 0 2px 4px -2px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.10);
+
+  /* ===================================================================
+   * Z-INDEX (mode-invariant)
+   * =================================================================== */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+
+  /* ===================================================================
+   * COLORS — LIGHT MODE (default)
+   * =================================================================== */
+
+  /* Brand / primary */
+  --color-primary: #3b5bdb;
+  --color-primary-hover: #324fc0;
+  --color-primary-fg: #ffffff;          /* text/icon on primary surfaces */
+
+  /* Surfaces (page -> raised -> elevated) */
+  --color-surface: #f5f7fa;             /* page background */
+  --color-surface-raised: #ffffff;      /* cards, panels */
+  --color-surface-elevated: #ffffff;    /* modals, popovers, dropdowns */
+
+  /* Borders / dividers */
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Text */
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;         /* uppercase section labels, hints */
+
+  /* Feedback */
+  --color-error: #dc2626;
+  --color-error-bg: #fef2f2;
+  --color-error-fg: #991b1b;
+  --color-success: #16a34a;
+  --color-success-bg: #f0fdf4;
+  --color-success-fg: #166534;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+  --color-warning-fg: #92400e;
+  --color-info: #2563eb;
+  --color-info-bg: #eff6ff;
+  --color-info-fg: #1e40af;
+
+  /* Focus ring */
+  --color-focus-ring: #3b5bdb;
+
+  /* Sidebar (always dark navy in both modes — matches existing IGEMS) */
+  --color-sidebar-bg: #0f172a;
+  --color-sidebar-fg: #e2e8f0;
+  --color-sidebar-muted: #64748b;
+  --color-sidebar-active-bg: #1e293b;
+  --color-sidebar-active-fg: #ffffff;
+  --color-sidebar-active-accent: #3b5bdb;
+
+  /* -------------------------------------------------------------------
+   * SEMANTIC BADGE TOKENS
+   * Each badge = paired background + foreground for accessible contrast.
+   * Grouped by domain. Many share an underlying hue but are named by
+   * meaning so components never reference a raw color.
+   * ------------------------------------------------------------------- */
+
+  /* Ticket status */
+  --badge-ticket-new-bg: #dbeafe;
+  --badge-ticket-new-fg: #1e40af;
+  --badge-ticket-assigned-bg: #e0e7ff;
+  --badge-ticket-assigned-fg: #3730a3;
+  --badge-ticket-inprogress-bg: #ffedd5;
+  --badge-ticket-inprogress-fg: #9a3412;
+  --badge-ticket-delayed-bg: #fef9c3;
+  --badge-ticket-delayed-fg: #854d0e;
+  --badge-ticket-pending-bg: #ffedd5;
+  --badge-ticket-pending-fg: #9a3412;
+  --badge-ticket-resolved-bg: #dcfce7;
+  --badge-ticket-resolved-fg: #166534;
+  --badge-ticket-closed-bg: #e2e8f0;
+  --badge-ticket-closed-fg: #334155;
+
+  /* Priority */
+  --badge-priority-low-bg: #e2e8f0;
+  --badge-priority-low-fg: #334155;
+  --badge-priority-medium-bg: #dbeafe;
+  --badge-priority-medium-fg: #1e40af;
+  --badge-priority-high-bg: #ffedd5;
+  --badge-priority-high-fg: #9a3412;
+  --badge-priority-critical-bg: #fee2e2;
+  --badge-priority-critical-fg: #991b1b;
+
+  /* SLA status */
+  --badge-sla-ontrack-bg: #dcfce7;
+  --badge-sla-ontrack-fg: #166534;
+  --badge-sla-atrisk-bg: #fef9c3;
+  --badge-sla-atrisk-fg: #854d0e;
+  --badge-sla-breached-bg: #fee2e2;
+  --badge-sla-breached-fg: #991b1b;
+
+  /* Content lifecycle (KB / Governance: draft -> active -> archived) */
+  --badge-status-draft-bg: #e2e8f0;
+  --badge-status-draft-fg: #334155;
+  --badge-status-active-bg: #dcfce7;
+  --badge-status-active-fg: #166534;
+  --badge-status-archived-bg: #f1f5f9;
+  --badge-status-archived-fg: #64748b;
+
+  /* Asset status */
+  --badge-asset-available-bg: #dcfce7;
+  --badge-asset-available-fg: #166534;
+  --badge-asset-assigned-bg: #dbeafe;
+  --badge-asset-assigned-fg: #1e40af;
+  --badge-asset-repair-bg: #ffedd5;
+  --badge-asset-repair-fg: #9a3412;
+  --badge-asset-retired-bg: #e2e8f0;
+  --badge-asset-retired-fg: #334155;
+
+  /* Employee status */
+  --badge-employee-active-bg: #dcfce7;
+  --badge-employee-active-fg: #166534;
+  --badge-employee-inactive-bg: #e2e8f0;
+  --badge-employee-inactive-fg: #334155;
+  --badge-employee-onleave-bg: #fef9c3;
+  --badge-employee-onleave-fg: #854d0e;
+  --badge-employee-terminated-bg: #fee2e2;
+  --badge-employee-terminated-fg: #991b1b;
+}
+
+/* =====================================================================
+ * COLORS — DARK MODE
+ * Applied via explicit .dark class (theme toggle). Only color tokens flip.
+ * ===================================================================== */
+.dark {
+  /* Brand / primary */
+  --color-primary: #4c6ef5;
+  --color-primary-hover: #5c7cfa;
+  --color-primary-fg: #ffffff;
+
+  /* Surfaces */
+  --color-surface: #0d1117;
+  --color-surface-raised: #1a2035;
+  --color-surface-elevated: #1e2738;
+
+  /* Borders / dividers */
+  --color-border: #2a3347;
+  --color-border-strong: #3a4456;
+
+  /* Text */
+  --color-text: #e6edf3;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+
+  /* Feedback */
+  --color-error: #f87171;
+  --color-error-bg: #2a1515;
+  --color-error-fg: #fca5a5;
+  --color-success: #4ade80;
+  --color-success-bg: #14271a;
+  --color-success-fg: #86efac;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #2a2110;
+  --color-warning-fg: #fcd34d;
+  --color-info: #60a5fa;
+  --color-info-bg: #15233a;
+  --color-info-fg: #93c5fd;
+
+  /* Focus ring */
+  --color-focus-ring: #5c7cfa;
+
+  /* Sidebar (already dark; same family, tuned for parity) */
+  --color-sidebar-bg: #0d1117;
+  --color-sidebar-fg: #e2e8f0;
+  --color-sidebar-muted: #64748b;
+  --color-sidebar-active-bg: #1e293b;
+  --color-sidebar-active-fg: #ffffff;
+  --color-sidebar-active-accent: #4c6ef5;
+
+  /* ----- Badges (dark): muted translucent-style bg + bright fg ----- */
+
+  /* Ticket status */
+  --badge-ticket-new-bg: #15233a;
+  --badge-ticket-new-fg: #93c5fd;
+  --badge-ticket-assigned-bg: #1e1b4b;
+  --badge-ticket-assigned-fg: #a5b4fc;
+  --badge-ticket-inprogress-bg: #2a1c0f;
+  --badge-ticket-inprogress-fg: #fdba74;
+  --badge-ticket-delayed-bg: #2a2410;
+  --badge-ticket-delayed-fg: #fde047;
+  --badge-ticket-pending-bg: #2a1c0f;
+  --badge-ticket-pending-fg: #fdba74;
+  --badge-ticket-resolved-bg: #14271a;
+  --badge-ticket-resolved-fg: #86efac;
+  --badge-ticket-closed-bg: #1e2738;
+  --badge-ticket-closed-fg: #94a3b8;
+
+  /* Priority */
+  --badge-priority-low-bg: #1e2738;
+  --badge-priority-low-fg: #94a3b8;
+  --badge-priority-medium-bg: #15233a;
+  --badge-priority-medium-fg: #93c5fd;
+  --badge-priority-high-bg: #2a1c0f;
+  --badge-priority-high-fg: #fdba74;
+  --badge-priority-critical-bg: #2a1515;
+  --badge-priority-critical-fg: #fca5a5;
+
+  /* SLA status */
+  --badge-sla-ontrack-bg: #14271a;
+  --badge-sla-ontrack-fg: #86efac;
+  --badge-sla-atrisk-bg: #2a2410;
+  --badge-sla-atrisk-fg: #fde047;
+  --badge-sla-breached-bg: #2a1515;
+  --badge-sla-breached-fg: #fca5a5;
+
+  /* Content lifecycle */
+  --badge-status-draft-bg: #1e2738;
+  --badge-status-draft-fg: #94a3b8;
+  --badge-status-active-bg: #14271a;
+  --badge-status-active-fg: #86efac;
+  --badge-status-archived-bg: #161b26;
+  --badge-status-archived-fg: #64748b;
+
+  /* Asset status */
+  --badge-asset-available-bg: #14271a;
+  --badge-asset-available-fg: #86efac;
+  --badge-asset-assigned-bg: #15233a;
+  --badge-asset-assigned-fg: #93c5fd;
+  --badge-asset-repair-bg: #2a1c0f;
+  --badge-asset-repair-fg: #fdba74;
+  --badge-asset-retired-bg: #1e2738;
+  --badge-asset-retired-fg: #94a3b8;
+
+  /* Employee status */
+  --badge-employee-active-bg: #14271a;
+  --badge-employee-active-fg: #86efac;
+  --badge-employee-inactive-bg: #1e2738;
+  --badge-employee-inactive-fg: #94a3b8;
+  --badge-employee-onleave-bg: #2a2410;
+  --badge-employee-onleave-fg: #fde047;
+  --badge-employee-terminated-bg: #2a1515;
+  --badge-employee-terminated-fg: #fca5a5;
+}
+
+/* =====================================================================
+ * COLORS — DARK MODE via OS preference
+ * Only applies when the user has NOT explicitly chosen a theme (no .dark
+ * and no .light on <html>). Mirrors the .dark block above.
+ * ===================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    --color-primary: #4c6ef5;
+    --color-primary-hover: #5c7cfa;
+    --color-primary-fg: #ffffff;
+
+    --color-surface: #0d1117;
+    --color-surface-raised: #1a2035;
+    --color-surface-elevated: #1e2738;
+
+    --color-border: #2a3347;
+    --color-border-strong: #3a4456;
+
+    --color-text: #e6edf3;
+    --color-text-muted: #94a3b8;
+    --color-text-subtle: #64748b;
+
+    --color-error: #f87171;
+    --color-error-bg: #2a1515;
+    --color-error-fg: #fca5a5;
+    --color-success: #4ade80;
+    --color-success-bg: #14271a;
+    --color-success-fg: #86efac;
+    --color-warning: #fbbf24;
+    --color-warning-bg: #2a2110;
+    --color-warning-fg: #fcd34d;
+    --color-info: #60a5fa;
+    --color-info-bg: #15233a;
+    --color-info-fg: #93c5fd;
+
+    --color-focus-ring: #5c7cfa;
+
+    --color-sidebar-bg: #0d1117;
+    --color-sidebar-fg: #e2e8f0;
+    --color-sidebar-muted: #64748b;
+    --color-sidebar-active-bg: #1e293b;
+    --color-sidebar-active-fg: #ffffff;
+    --color-sidebar-active-accent: #4c6ef5;
+
+    --badge-ticket-new-bg: #15233a;
+    --badge-ticket-new-fg: #93c5fd;
+    --badge-ticket-assigned-bg: #1e1b4b;
+    --badge-ticket-assigned-fg: #a5b4fc;
+    --badge-ticket-inprogress-bg: #2a1c0f;
+    --badge-ticket-inprogress-fg: #fdba74;
+    --badge-ticket-delayed-bg: #2a2410;
+    --badge-ticket-delayed-fg: #fde047;
+    --badge-ticket-pending-bg: #2a1c0f;
+    --badge-ticket-pending-fg: #fdba74;
+    --badge-ticket-resolved-bg: #14271a;
+    --badge-ticket-resolved-fg: #86efac;
+    --badge-ticket-closed-bg: #1e2738;
+    --badge-ticket-closed-fg: #94a3b8;
+
+    --badge-priority-low-bg: #1e2738;
+    --badge-priority-low-fg: #94a3b8;
+    --badge-priority-medium-bg: #15233a;
+    --badge-priority-medium-fg: #93c5fd;
+    --badge-priority-high-bg: #2a1c0f;
+    --badge-priority-high-fg: #fdba74;
+    --badge-priority-critical-bg: #2a1515;
+    --badge-priority-critical-fg: #fca5a5;
+
+    --badge-sla-ontrack-bg: #14271a;
+    --badge-sla-ontrack-fg: #86efac;
+    --badge-sla-atrisk-bg: #2a2410;
+    --badge-sla-atrisk-fg: #fde047;
+    --badge-sla-breached-bg: #2a1515;
+    --badge-sla-breached-fg: #fca5a5;
+
+    --badge-status-draft-bg: #1e2738;
+    --badge-status-draft-fg: #94a3b8;
+    --badge-status-active-bg: #14271a;
+    --badge-status-active-fg: #86efac;
+    --badge-status-archived-bg: #161b26;
+    --badge-status-archived-fg: #64748b;
+
+    --badge-asset-available-bg: #14271a;
+    --badge-asset-available-fg: #86efac;
+    --badge-asset-assigned-bg: #15233a;
+    --badge-asset-assigned-fg: #93c5fd;
+    --badge-asset-repair-bg: #2a1c0f;
+    --badge-asset-repair-fg: #fdba74;
+    --badge-asset-retired-bg: #1e2738;
+    --badge-asset-retired-fg: #94a3b8;
+
+    --badge-employee-active-bg: #14271a;
+    --badge-employee-active-fg: #86efac;
+    --badge-employee-inactive-bg: #1e2738;
+    --badge-employee-inactive-fg: #94a3b8;
+    --badge-employee-onleave-bg: #2a2410;
+    --badge-employee-onleave-fg: #fde047;
+    --badge-employee-terminated-bg: #2a1515;
+    --badge-employee-terminated-fg: #fca5a5;
+  }
+}
