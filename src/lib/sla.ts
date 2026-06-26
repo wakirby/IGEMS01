@@ -22,6 +22,9 @@ export interface SlaResult {
   resolutionState: SlaState;
   responseTargetAt: Date;
   resolutionTargetAt: Date;
+  /** Fraction of the response/resolution budget consumed, 0–1 (capped at 1). */
+  responsePercent: number;
+  resolutionPercent: number;
 }
 
 /**
@@ -70,6 +73,13 @@ export function computeSla(input: SlaInput): SlaResult {
     ? "on_track" // resolved already
     : classifySlaState(effectiveElapsedMinutes, resolutionTargetMinutes);
 
+  const responsePercent = input.firstResponseAt
+    ? 1
+    : Math.min(1, effectiveElapsedMinutes / responseTargetMinutes);
+  const resolutionPercent = input.resolvedAt
+    ? 1
+    : Math.min(1, effectiveElapsedMinutes / resolutionTargetMinutes);
+
   return {
     elapsedMinutes: wallMinutes,
     effectiveElapsedMinutes,
@@ -77,6 +87,8 @@ export function computeSla(input: SlaInput): SlaResult {
     resolutionState,
     responseTargetAt,
     resolutionTargetAt,
+    responsePercent,
+    resolutionPercent,
   };
 }
 
