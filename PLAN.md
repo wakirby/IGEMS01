@@ -425,8 +425,8 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 - [x] Stage 1: Plan
 - [x] Stage 2: Design
 - [x] Stage 3: Code
-- [ ] Stage 4: Review
-- [ ] Stage 5: Improve
+- [x] Stage 4: Review
+- [x] Stage 5: Improve
 
 ## Open Questions
 
