@@ -44,8 +44,8 @@ export function EmployeeRoleSelector({ employeeId, currentRoleIds, allRoles }: E
 
   return (
     <div className="flex flex-col gap-[var(--space-4)]">
-      {error && <Alert kind="error" title="Error" message={error} />}
-      {success && <Alert kind="success" title="Saved" message="Roles updated successfully." />}
+      {error && <Alert variant="error" title="Error">{error}</Alert>}
+      {success && <Alert variant="success" title="Saved">Roles updated successfully.</Alert>}
       <DualListSelector
         available={allItems}
         selected={selectedItems}

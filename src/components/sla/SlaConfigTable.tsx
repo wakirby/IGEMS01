@@ -42,7 +42,11 @@ export function SlaConfigTable({ policies, action }: SlaConfigTableProps) {
 
   return (
     <div>
-      {error && <Alert kind="error" title="Error" message={error} className="m-[var(--space-4)]" />}
+      {error && (
+        <div className="m-[var(--space-4)]">
+          <Alert variant="error" title="Error">{error}</Alert>
+        </div>
+      )}
       <Table>
         <TableHead>
           <tr>
@@ -87,11 +91,11 @@ export function SlaConfigTable({ policies, action }: SlaConfigTableProps) {
               <TableCell>
                 {editing === p.id ? (
                   <div className="flex gap-[var(--space-1)]">
-                    <Button size="xs" loading={loading} onClick={() => handleSave(p.id)}>Save</Button>
-                    <Button size="xs" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button>
+                    <Button size="sm" loading={loading} onClick={() => handleSave(p.id)}>Save</Button>
+                    <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button>
                   </div>
                 ) : (
-                  <Button size="xs" variant="secondary" onClick={() => setEditing(p.id)}>Edit</Button>
+                  <Button size="sm" variant="secondary" onClick={() => setEditing(p.id)}>Edit</Button>
                 )}
               </TableCell>
             </TableRow>

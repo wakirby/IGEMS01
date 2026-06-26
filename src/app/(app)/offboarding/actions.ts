@@ -21,7 +21,7 @@ export async function startOffboarding(formData: FormData): Promise<void> {
   const [result] = await db.insert(employeeOffboarding).values({
     employeeId: parsed.data.employeeId,
     checklistId: parsed.data.checklistId,
-    departureDate: parsed.data.departureDate ? String(parsed.data.departureDate) : undefined,
+    departureDate: parsed.data.departureDate ? new Date(parsed.data.departureDate) : undefined,
     status: "In Progress",
     startedAt: new Date(),
   });

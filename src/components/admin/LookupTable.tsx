@@ -64,11 +64,11 @@ export function LookupTable({ tableName, values }: LookupTableProps) {
               onChange={(e) => setNewName(e.target.value)}
               className="flex-1 border border-[var(--color-border)] rounded-[var(--radius-sm)] px-2 py-1 text-[var(--text-sm)] bg-[var(--color-surface)] text-[var(--color-text)]"
             />
-            <Button size="xs" loading={loading} onClick={handleAdd}>Add</Button>
-            <Button size="xs" variant="ghost" onClick={() => setShowAdd(false)}>Cancel</Button>
+            <Button size="sm" loading={loading} onClick={handleAdd}>Add</Button>
+            <Button size="sm" variant="ghost" onClick={() => setShowAdd(false)}>Cancel</Button>
           </div>
         ) : (
-          <Button size="xs" variant="secondary" onClick={() => setShowAdd(true)}>Add Value</Button>
+          <Button size="sm" variant="secondary" onClick={() => setShowAdd(true)}>Add Value</Button>
         )}
       </div>
     </div>

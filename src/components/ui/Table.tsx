@@ -45,6 +45,18 @@ export function TableHead({ children }: TableHeadProps) {
 }
 
 // ---------------------------------------------------------------------------
+// TableBody
+// ---------------------------------------------------------------------------
+
+export interface TableBodyProps {
+  children: React.ReactNode;
+}
+
+export function TableBody({ children }: TableBodyProps) {
+  return <tbody>{children}</tbody>;
+}
+
+// ---------------------------------------------------------------------------
 // TableRow
 // ---------------------------------------------------------------------------
 
