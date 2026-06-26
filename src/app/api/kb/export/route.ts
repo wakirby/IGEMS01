@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { kbArticles, kbCategories } from "@/lib/db/schema";

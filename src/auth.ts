@@ -4,8 +4,7 @@ import { authConfig } from "@/auth.config";
 import { db } from "@/lib/db";
 import { employees, userRoleAssignments } from "@/lib/db/schema";
 import { eq, sql } from "drizzle-orm";
-import type { SessionUser } from "@/lib/types";
-import type { RoleId } from "@/lib/types";
+import type { SessionUser, RoleId } from "@/lib/types";
 
 declare module "next-auth" {
   interface Session {
