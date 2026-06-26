@@ -24,7 +24,7 @@ import { sql } from "drizzle-orm";
 export const departments = mysqlTable(
   "departments",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 100 }).notNull(),
     code: varchar("code", { length: 20 }).notNull(),
     isActive: tinyint("is_active").default(1).notNull(),
@@ -35,7 +35,7 @@ export const departments = mysqlTable(
 export const jobTitles = mysqlTable(
   "job_titles",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     title: varchar("title", { length: 150 }).notNull(),
     isActive: tinyint("is_active").default(1).notNull(),
   },
@@ -43,7 +43,7 @@ export const jobTitles = mysqlTable(
 );
 
 export const locations = mysqlTable("locations", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 150 }).notNull(),
   address: varchar("address", { length: 255 }),
   locationType: mysqlEnum("location_type", [
@@ -58,7 +58,7 @@ export const locations = mysqlTable("locations", {
 export const userRoles = mysqlTable(
   "user_roles",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 100 }).notNull(),
     isActive: tinyint("is_active").default(1).notNull(),
   },
@@ -66,27 +66,27 @@ export const userRoles = mysqlTable(
 );
 
 export const ticketCategories = mysqlTable("ticket_categories", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 100 }).notNull(),
   isActive: tinyint("is_active").default(1).notNull(),
 });
 
 export const ticketPriorities = mysqlTable("ticket_priorities", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 50 }).notNull(),
   sortOrder: tinyint("sort_order").default(0).notNull(),
   isActive: tinyint("is_active").default(1).notNull(),
 });
 
 export const ticketStatuses = mysqlTable("ticket_statuses", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 50 }).notNull(),
   sortOrder: tinyint("sort_order").default(0).notNull(),
   isActive: tinyint("is_active").default(1).notNull(),
 });
 
 export const kbCategories = mysqlTable("kb_categories", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 100 }).notNull(),
   isActive: tinyint("is_active").default(1).notNull(),
 });
@@ -94,7 +94,7 @@ export const kbCategories = mysqlTable("kb_categories", {
 export const kbTags = mysqlTable(
   "kb_tags",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 100 }).notNull(),
     isActive: tinyint("is_active").default(1).notNull(),
   },
@@ -102,7 +102,7 @@ export const kbTags = mysqlTable(
 );
 
 export const onboardingTaskTypes = mysqlTable("onboarding_task_types", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 100 }).notNull(),
   isActive: tinyint("is_active").default(1).notNull(),
 });
@@ -110,7 +110,7 @@ export const onboardingTaskTypes = mysqlTable("onboarding_task_types", {
 export const shareAccessLevels = mysqlTable(
   "share_access_levels",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     code: varchar("code", { length: 10 }).notNull(),
     name: varchar("name", { length: 50 }).notNull(),
     isActive: tinyint("is_active").default(1).notNull(),
@@ -121,7 +121,7 @@ export const shareAccessLevels = mysqlTable(
 export const equipmentCatalog = mysqlTable(
   "equipment_catalog",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 100 }).notNull(),
     category: varchar("category", { length: 100 }),
     isActive: tinyint("is_active").default(1).notNull(),
@@ -132,7 +132,7 @@ export const equipmentCatalog = mysqlTable(
 export const softwareCatalog = mysqlTable(
   "software_catalog",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 150 }).notNull(),
     vendor: varchar("vendor", { length: 100 }),
     licenseType: mysqlEnum("license_type", [
@@ -151,7 +151,7 @@ export const softwareCatalog = mysqlTable(
 export const consumablesCatalog = mysqlTable(
   "consumables_catalog",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 100 }).notNull(),
     category: varchar("category", { length: 100 }),
     unit: varchar("unit", { length: 50 }).default("Each"),
@@ -164,7 +164,7 @@ export const consumablesCatalog = mysqlTable(
 export const adSecurityGroups = mysqlTable(
   "ad_security_groups",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 150 }).notNull(),
     description: varchar("description", { length: 255 }),
     isActive: tinyint("is_active").default(1).notNull(),
@@ -175,7 +175,7 @@ export const adSecurityGroups = mysqlTable(
 export const adDistributionLists = mysqlTable(
   "ad_distribution_lists",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 150 }).notNull(),
     email: varchar("email", { length: 255 }),
     description: varchar("description", { length: 255 }),
@@ -187,7 +187,7 @@ export const adDistributionLists = mysqlTable(
 export const adDynamicDistributionLists = mysqlTable(
   "ad_dynamic_distribution_lists",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 150 }).notNull(),
     email: varchar("email", { length: 255 }),
     filterRule: text("filter_rule"),
@@ -200,7 +200,7 @@ export const adDynamicDistributionLists = mysqlTable(
 export const sharedFolders = mysqlTable(
   "shared_folders",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     name: varchar("name", { length: 150 }).notNull(),
     uncPath: varchar("unc_path", { length: 255 }),
     description: varchar("description", { length: 255 }),
@@ -216,7 +216,7 @@ export const sharedFolders = mysqlTable(
 export const employees = mysqlTable(
   "employees",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     entraObjectId: varchar("entra_object_id", { length: 100 }),
     upn: varchar("upn", { length: 255 }),
     employeeNumber: varchar("employee_number", { length: 50 }),
@@ -225,10 +225,10 @@ export const employees = mysqlTable(
     displayName: varchar("display_name", { length: 200 }).notNull(),
     email: varchar("email", { length: 255 }),
     phone: varchar("phone", { length: 50 }),
-    departmentId: int("department_id").unsigned(),
-    jobTitleId: int("job_title_id").unsigned(),
-    locationId: int("location_id").unsigned(),
-    managerId: int("manager_id").unsigned(),
+    departmentId: int("department_id", { unsigned: true }),
+    jobTitleId: int("job_title_id", { unsigned: true }),
+    locationId: int("location_id", { unsigned: true }),
+    managerId: int("manager_id", { unsigned: true }),
     hireDate: date("hire_date"),
     status: mysqlEnum("status", [
       "Active",
@@ -257,11 +257,11 @@ export const employees = mysqlTable(
 export const userRoleAssignments = mysqlTable(
   "user_role_assignments",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    employeeId: int("employee_id").unsigned().notNull(),
-    roleId: int("role_id").unsigned().notNull(),
-    departmentId: int("department_id").unsigned(),
-    assignedBy: int("assigned_by").unsigned(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    employeeId: int("employee_id", { unsigned: true }).notNull(),
+    roleId: int("role_id", { unsigned: true }).notNull(),
+    departmentId: int("department_id", { unsigned: true }),
+    assignedBy: int("assigned_by", { unsigned: true }),
     assignedAt: datetime("assigned_at").notNull(),
   },
   (t) => [
@@ -276,8 +276,8 @@ export const userRoleAssignments = mysqlTable(
 export const rolePermissions = mysqlTable(
   "role_permissions",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    roleId: int("role_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    roleId: int("role_id", { unsigned: true }).notNull(),
     module: varchar("module", { length: 100 }).notNull(),
     canCreate: tinyint("can_create").default(0),
     canRead: tinyint("can_read").default(0),
@@ -292,12 +292,12 @@ export const rolePermissions = mysqlTable(
 );
 
 export const employeeJobHistory = mysqlTable("employee_job_history", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  employeeId: int("employee_id").unsigned().notNull(),
-  jobTitleId: int("job_title_id").unsigned(),
-  departmentId: int("department_id").unsigned(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  employeeId: int("employee_id", { unsigned: true }).notNull(),
+  jobTitleId: int("job_title_id", { unsigned: true }),
+  departmentId: int("department_id", { unsigned: true }),
   effectiveDate: date("effective_date").notNull(),
-  changedBy: int("changed_by").unsigned(),
+  changedBy: int("changed_by", { unsigned: true }),
   notes: varchar("notes", { length: 255 }),
 });
 
@@ -308,8 +308,8 @@ export const employeeJobHistory = mysqlTable("employee_job_history", {
 export const ticketAssignments = mysqlTable(
   "ticket_assignments",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    employeeId: int("employee_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    employeeId: int("employee_id", { unsigned: true }).notNull(),
     isActive: tinyint("is_active").default(1).notNull(),
   },
   (t) => [
@@ -320,16 +320,16 @@ export const ticketAssignments = mysqlTable(
 export const tickets = mysqlTable(
   "tickets",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     ticketNumber: varchar("ticket_number", { length: 20 }).notNull(),
     subject: varchar("subject", { length: 255 }).notNull(),
     description: text("description").notNull(),
-    submitterId: int("submitter_id").unsigned(),
-    departmentId: int("department_id").unsigned(),
-    categoryId: int("category_id").unsigned(),
-    priorityId: int("priority_id").unsigned(),
-    statusId: int("status_id").unsigned(),
-    assignedToId: int("assigned_to_id").unsigned(),
+    submitterId: int("submitter_id", { unsigned: true }),
+    departmentId: int("department_id", { unsigned: true }),
+    categoryId: int("category_id", { unsigned: true }),
+    priorityId: int("priority_id", { unsigned: true }),
+    statusId: int("status_id", { unsigned: true }),
+    assignedToId: int("assigned_to_id", { unsigned: true }),
     resolvedAt: datetime("resolved_at"),
     closedAt: datetime("closed_at"),
     createdAt: datetime("created_at")
@@ -342,7 +342,7 @@ export const tickets = mysqlTable(
     firstResponseAt: datetime("first_response_at"),
     slaResponseBreached: tinyint("sla_response_breached").default(0),
     slaResolutionBreached: tinyint("sla_resolution_breached").default(0),
-    slaPauseMinutes: int("sla_pause_minutes").unsigned().default(0),
+    slaPauseMinutes: int("sla_pause_minutes", { unsigned: true }).default(0),
     delayedAt: datetime("delayed_at"),
   },
   (t) => [
@@ -363,9 +363,9 @@ export const tickets = mysqlTable(
 export const ticketComments = mysqlTable(
   "ticket_comments",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    ticketId: int("ticket_id").unsigned().notNull(),
-    authorId: int("author_id").unsigned(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    ticketId: int("ticket_id", { unsigned: true }).notNull(),
+    authorId: int("author_id", { unsigned: true }),
     body: text("body").notNull(),
     isInternal: tinyint("is_internal").default(0).notNull(),
     createdAt: datetime("created_at")
@@ -376,8 +376,8 @@ export const ticketComments = mysqlTable(
 );
 
 export const slaPolicies = mysqlTable("sla_policies", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  priorityId: int("priority_id").unsigned().notNull(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  priorityId: int("priority_id", { unsigned: true }).notNull(),
   responseHours: decimal("response_hours", { precision: 5, scale: 2 }).default(
     "4.00"
   ),
@@ -386,15 +386,15 @@ export const slaPolicies = mysqlTable("sla_policies", {
     scale: 2,
   }).default("24.00"),
   isActive: tinyint("is_active").default(1).notNull(),
-  updatedBy: int("updated_by").unsigned(),
+  updatedBy: int("updated_by", { unsigned: true }),
   updatedAt: timestamp("updated_at")
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),
 });
 
 export const ticketSequences = mysqlTable("ticket_sequences", {
-  year: smallint("year").unsigned().primaryKey(),
-  lastSeq: int("last_seq").unsigned().default(0).notNull(),
+  year: smallint("year", { unsigned: true }).primaryKey(),
+  lastSeq: int("last_seq", { unsigned: true }).default(0).notNull(),
 });
 
 // ---------------------------------------------------------------------------
@@ -404,9 +404,9 @@ export const ticketSequences = mysqlTable("ticket_sequences", {
 export const notifications = mysqlTable(
   "notifications",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    employeeId: int("employee_id").unsigned().notNull(),
-    ticketId: int("ticket_id").unsigned(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    employeeId: int("employee_id", { unsigned: true }).notNull(),
+    ticketId: int("ticket_id", { unsigned: true }),
     message: text("message").notNull(),
     isRead: tinyint("is_read").default(0).notNull(),
     createdAt: datetime("created_at")
@@ -426,8 +426,8 @@ export const notifications = mysqlTable(
 export const widgetNotifications = mysqlTable(
   "widget_notifications",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    ticketId: int("ticket_id").unsigned(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    ticketId: int("ticket_id", { unsigned: true }),
     message: varchar("message", { length: 500 }).notNull(),
     createdAt: datetime("created_at")
       .default(sql`CURRENT_TIMESTAMP`)
@@ -439,8 +439,8 @@ export const widgetNotifications = mysqlTable(
 export const widgetNotificationReads = mysqlTable(
   "widget_notification_reads",
   {
-    notificationId: int("notification_id").unsigned().notNull(),
-    employeeId: int("employee_id").unsigned().notNull(),
+    notificationId: int("notification_id", { unsigned: true }).notNull(),
+    employeeId: int("employee_id", { unsigned: true }).notNull(),
     readAt: datetime("read_at").notNull(),
   },
   (t) => [
@@ -451,10 +451,10 @@ export const widgetNotificationReads = mysqlTable(
 export const auditLogs = mysqlTable(
   "audit_logs",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    performedById: int("performed_by_id").unsigned(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    performedById: int("performed_by_id", { unsigned: true }),
     tableName: varchar("table_name", { length: 100 }).notNull(),
-    recordId: int("record_id").unsigned().notNull(),
+    recordId: int("record_id", { unsigned: true }).notNull(),
     action: mysqlEnum("action", ["CREATE", "UPDATE", "DELETE"]).notNull(),
     oldValues: json("old_values"),
     newValues: json("new_values"),
@@ -476,11 +476,11 @@ export const auditLogs = mysqlTable(
 export const kbArticles = mysqlTable(
   "kb_articles",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     title: varchar("title", { length: 255 }).notNull(),
     body: text("body").notNull(),
-    categoryId: int("category_id").unsigned(),
-    authorId: int("author_id").unsigned(),
+    categoryId: int("category_id", { unsigned: true }),
+    authorId: int("author_id", { unsigned: true }),
     authorType: mysqlEnum("author_type", ["Human", "AI"]).default("Human"),
     visibility: mysqlEnum("visibility", [
       "All Staff",
@@ -509,8 +509,8 @@ export const kbArticles = mysqlTable(
 export const kbKeywords = mysqlTable(
   "kb_keywords",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    articleId: int("article_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    articleId: int("article_id", { unsigned: true }).notNull(),
     keyword: varchar("keyword", { length: 100 }).notNull(),
   },
   (t) => [
@@ -525,9 +525,9 @@ export const kbKeywords = mysqlTable(
 export const kbArticleTags = mysqlTable(
   "kb_article_tags",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    articleId: int("article_id").unsigned().notNull(),
-    tagId: int("tag_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    articleId: int("article_id", { unsigned: true }).notNull(),
+    tagId: int("tag_id", { unsigned: true }).notNull(),
   },
   (t) => [
     uniqueIndex("kb_article_tags_article_tag_unique").on(
@@ -538,8 +538,8 @@ export const kbArticleTags = mysqlTable(
 );
 
 export const kbArticleSources = mysqlTable("kb_article_sources", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  articleId: int("article_id").unsigned().notNull(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  articleId: int("article_id", { unsigned: true }).notNull(),
   url: text("url").notNull(),
   title: varchar("title", { length: 255 }),
   retrievedAt: datetime("retrieved_at"),
@@ -550,7 +550,7 @@ export const kbArticleSources = mysqlTable("kb_article_sources", {
 // ---------------------------------------------------------------------------
 
 export const onboardingChecklists = mysqlTable("onboarding_checklists", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 150 }).notNull(),
   description: text("description"),
   isActive: tinyint("is_active").default(1).notNull(),
@@ -560,9 +560,9 @@ export const onboardingChecklists = mysqlTable("onboarding_checklists", {
 });
 
 export const onboardingTasks = mysqlTable("onboarding_tasks", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  checklistId: int("checklist_id").unsigned().notNull(),
-  taskTypeId: int("task_type_id").unsigned(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  checklistId: int("checklist_id", { unsigned: true }).notNull(),
+  taskTypeId: int("task_type_id", { unsigned: true }),
   title: varchar("title", { length: 200 }).notNull(),
   description: text("description"),
   sortOrder: int("sort_order").default(0).notNull(),
@@ -571,9 +571,9 @@ export const onboardingTasks = mysqlTable("onboarding_tasks", {
 });
 
 export const employeeOnboarding = mysqlTable("employee_onboarding", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  employeeId: int("employee_id").unsigned().notNull(),
-  checklistId: int("checklist_id").unsigned(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  employeeId: int("employee_id", { unsigned: true }).notNull(),
+  checklistId: int("checklist_id", { unsigned: true }),
   startedAt: datetime("started_at"),
   completedAt: datetime("completed_at"),
   status: mysqlEnum("status", [
@@ -591,11 +591,11 @@ export const employeeOnboarding = mysqlTable("employee_onboarding", {
 export const employeeOnboardingTasks = mysqlTable(
   "employee_onboarding_tasks",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    employeeOnboardingId: int("employee_onboarding_id").unsigned().notNull(),
-    taskId: int("task_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    employeeOnboardingId: int("employee_onboarding_id", { unsigned: true }).notNull(),
+    taskId: int("task_id", { unsigned: true }).notNull(),
     isCompleted: tinyint("is_completed").default(0).notNull(),
-    completedById: int("completed_by_id").unsigned(),
+    completedById: int("completed_by_id", { unsigned: true }),
     completedAt: datetime("completed_at"),
     notes: text("notes"),
   },
@@ -612,7 +612,7 @@ export const employeeOnboardingTasks = mysqlTable(
 // ---------------------------------------------------------------------------
 
 export const offboardingChecklists = mysqlTable("offboarding_checklists", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   name: varchar("name", { length: 150 }).notNull(),
   description: text("description"),
   isActive: tinyint("is_active").default(1).notNull(),
@@ -622,8 +622,8 @@ export const offboardingChecklists = mysqlTable("offboarding_checklists", {
 });
 
 export const offboardingTasks = mysqlTable("offboarding_tasks", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  checklistId: int("checklist_id").unsigned().notNull(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  checklistId: int("checklist_id", { unsigned: true }).notNull(),
   title: varchar("title", { length: 200 }).notNull(),
   description: text("description"),
   sortOrder: int("sort_order").default(0).notNull(),
@@ -632,9 +632,9 @@ export const offboardingTasks = mysqlTable("offboarding_tasks", {
 });
 
 export const employeeOffboarding = mysqlTable("employee_offboarding", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  employeeId: int("employee_id").unsigned().notNull(),
-  checklistId: int("checklist_id").unsigned(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  employeeId: int("employee_id", { unsigned: true }).notNull(),
+  checklistId: int("checklist_id", { unsigned: true }),
   departureDate: date("departure_date"),
   startedAt: datetime("started_at"),
   completedAt: datetime("completed_at"),
@@ -653,11 +653,11 @@ export const employeeOffboarding = mysqlTable("employee_offboarding", {
 export const employeeOffboardingTasks = mysqlTable(
   "employee_offboarding_tasks",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    employeeOffboardingId: int("employee_offboarding_id").unsigned().notNull(),
-    taskId: int("task_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    employeeOffboardingId: int("employee_offboarding_id", { unsigned: true }).notNull(),
+    taskId: int("task_id", { unsigned: true }).notNull(),
     isCompleted: tinyint("is_completed").default(0).notNull(),
-    completedById: int("completed_by_id").unsigned(),
+    completedById: int("completed_by_id", { unsigned: true }),
     completedAt: datetime("completed_at"),
     notes: text("notes"),
   },
@@ -676,13 +676,13 @@ export const employeeOffboardingTasks = mysqlTable(
 export const assets = mysqlTable(
   "assets",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
     assetTag: varchar("asset_tag", { length: 50 }).notNull(),
-    equipmentCatalogId: int("equipment_catalog_id").unsigned().notNull(),
+    equipmentCatalogId: int("equipment_catalog_id", { unsigned: true }).notNull(),
     serialNumber: varchar("serial_number", { length: 100 }),
     make: varchar("make", { length: 100 }),
     model: varchar("model", { length: 100 }),
-    locationId: int("location_id").unsigned(),
+    locationId: int("location_id", { unsigned: true }),
     isRemote: tinyint("is_remote").default(0).notNull(),
     status: mysqlEnum("status", [
       "Available",
@@ -711,10 +711,10 @@ export const assets = mysqlTable(
 export const assetAssignments = mysqlTable(
   "asset_assignments",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    assetId: int("asset_id").unsigned().notNull(),
-    employeeId: int("employee_id").unsigned().notNull(),
-    assignedBy: int("assigned_by").unsigned(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    assetId: int("asset_id", { unsigned: true }).notNull(),
+    employeeId: int("employee_id", { unsigned: true }).notNull(),
+    assignedBy: int("assigned_by", { unsigned: true }),
     assignedDate: date("assigned_date").notNull(),
     returnedDate: date("returned_date"),
     isRemoteDeployment: tinyint("is_remote_deployment").default(0).notNull(),
@@ -730,9 +730,9 @@ export const assetAssignments = mysqlTable(
 export const consumablesInventory = mysqlTable(
   "consumables_inventory",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    consumableId: int("consumable_id").unsigned().notNull(),
-    locationId: int("location_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    consumableId: int("consumable_id", { unsigned: true }).notNull(),
+    locationId: int("location_id", { unsigned: true }).notNull(),
     quantityTotal: int("quantity_total").default(0).notNull(),
     quantityOnHand: int("quantity_on_hand").default(0).notNull(),
     quantityInUse: int("quantity_in_use").default(0).notNull(),
@@ -747,11 +747,11 @@ export const consumablesInventory = mysqlTable(
 );
 
 export const consumablesIssued = mysqlTable("consumables_issued", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
-  consumableId: int("consumable_id").unsigned().notNull(),
-  employeeId: int("employee_id").unsigned().notNull(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+  consumableId: int("consumable_id", { unsigned: true }).notNull(),
+  employeeId: int("employee_id", { unsigned: true }).notNull(),
   quantity: int("quantity").default(1).notNull(),
-  issuedBy: int("issued_by").unsigned(),
+  issuedBy: int("issued_by", { unsigned: true }),
   issuedDate: date("issued_date").notNull(),
   notes: text("notes"),
 });
@@ -761,24 +761,24 @@ export const consumablesIssued = mysqlTable("consumables_issued", {
 // ---------------------------------------------------------------------------
 
 export const governanceProfiles = mysqlTable("governance_profiles", {
-  id: int("id").unsigned().autoincrement().primaryKey(),
+  id: int("id", { unsigned: true }).autoincrement().primaryKey(),
   profileName: varchar("profile_name", { length: 150 }).notNull(),
-  seatCount: int("seat_count").unsigned(),
+  seatCount: int("seat_count", { unsigned: true }),
   costPerSeat: decimal("cost_per_seat", { precision: 10, scale: 2 }),
-  jobTitleId: int("job_title_id").unsigned(),
-  departmentId: int("department_id").unsigned(),
-  defaultOnboardingChecklistId: int(
-    "default_onboarding_checklist_id"
-  ).unsigned(),
-  defaultOffboardingChecklistId: int(
-    "default_offboarding_checklist_id"
-  ).unsigned(),
+  jobTitleId: int("job_title_id", { unsigned: true }),
+  departmentId: int("department_id", { unsigned: true }),
+  defaultOnboardingChecklistId: int("default_onboarding_checklist_id", {
+    unsigned: true,
+  }),
+  defaultOffboardingChecklistId: int("default_offboarding_checklist_id", {
+    unsigned: true,
+  }),
   vpnAccess: tinyint("vpn_access").default(0).notNull(),
   remoteAccess: tinyint("remote_access").default(0).notNull(),
   mfaRequired: tinyint("mfa_required").default(1).notNull(),
   notes: text("notes"),
   status: mysqlEnum("status", ["draft", "active", "archive"]).default("draft"),
-  createdBy: int("created_by").unsigned(),
+  createdBy: int("created_by", { unsigned: true }),
   createdAt: datetime("created_at")
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),
@@ -790,9 +790,9 @@ export const governanceProfiles = mysqlTable("governance_profiles", {
 export const governanceAdGroups = mysqlTable(
   "governance_ad_groups",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    governanceProfileId: int("governance_profile_id").unsigned().notNull(),
-    adSecurityGroupId: int("ad_security_group_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    governanceProfileId: int("governance_profile_id", { unsigned: true }).notNull(),
+    adSecurityGroupId: int("ad_security_group_id", { unsigned: true }).notNull(),
   },
   (t) => [
     uniqueIndex("gov_ad_groups_pair_unique").on(
@@ -805,9 +805,9 @@ export const governanceAdGroups = mysqlTable(
 export const governanceDistLists = mysqlTable(
   "governance_dist_lists",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    governanceProfileId: int("governance_profile_id").unsigned().notNull(),
-    distListId: int("dist_list_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    governanceProfileId: int("governance_profile_id", { unsigned: true }).notNull(),
+    distListId: int("dist_list_id", { unsigned: true }).notNull(),
   },
   (t) => [
     uniqueIndex("gov_dist_lists_pair_unique").on(
@@ -820,9 +820,9 @@ export const governanceDistLists = mysqlTable(
 export const governanceDynDistLists = mysqlTable(
   "governance_dyn_dist_lists",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    governanceProfileId: int("governance_profile_id").unsigned().notNull(),
-    dynDistListId: int("dyn_dist_list_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    governanceProfileId: int("governance_profile_id", { unsigned: true }).notNull(),
+    dynDistListId: int("dyn_dist_list_id", { unsigned: true }).notNull(),
   },
   (t) => [
     uniqueIndex("gov_dyn_dist_lists_pair_unique").on(
@@ -835,9 +835,9 @@ export const governanceDynDistLists = mysqlTable(
 export const governanceEquipment = mysqlTable(
   "governance_equipment",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    governanceProfileId: int("governance_profile_id").unsigned().notNull(),
-    equipmentCatalogId: int("equipment_catalog_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    governanceProfileId: int("governance_profile_id", { unsigned: true }).notNull(),
+    equipmentCatalogId: int("equipment_catalog_id", { unsigned: true }).notNull(),
     quantity: int("quantity").default(1).notNull(),
     notes: varchar("notes", { length: 255 }),
   },
@@ -852,9 +852,9 @@ export const governanceEquipment = mysqlTable(
 export const governanceSoftware = mysqlTable(
   "governance_software",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    governanceProfileId: int("governance_profile_id").unsigned().notNull(),
-    softwareCatalogId: int("software_catalog_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    governanceProfileId: int("governance_profile_id", { unsigned: true }).notNull(),
+    softwareCatalogId: int("software_catalog_id", { unsigned: true }).notNull(),
     notes: varchar("notes", { length: 255 }),
   },
   (t) => [
@@ -868,10 +868,10 @@ export const governanceSoftware = mysqlTable(
 export const governanceSharedFolders = mysqlTable(
   "governance_shared_folders",
   {
-    id: int("id").unsigned().autoincrement().primaryKey(),
-    governanceProfileId: int("governance_profile_id").unsigned().notNull(),
-    sharedFolderId: int("shared_folder_id").unsigned().notNull(),
-    accessLevelId: int("access_level_id").unsigned().notNull(),
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    governanceProfileId: int("governance_profile_id", { unsigned: true }).notNull(),
+    sharedFolderId: int("shared_folder_id", { unsigned: true }).notNull(),
+    accessLevelId: int("access_level_id", { unsigned: true }).notNull(),
   },
   (t) => [
     uniqueIndex("gov_shared_folders_pair_unique").on(
