@@ -1,14 +1,20 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { getSessionUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { kbArticles, kbCategories } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { toCsv, csvResponse } from "@/lib/csv";
 import { formatDateTime } from "@/lib/format";
+import { isItStaff, isSupervisor } from "@/lib/auth/scope";
+
+function visibleTo(user: Awaited<ReturnType<typeof getSessionUser>>): string[] {
+  if (isItStaff(user)) return ["All Staff", "Supervisors+", "IT Only"];
+  if (isSupervisor(user)) return ["All Staff", "Supervisors+"];
+  return ["All Staff"];
+}
 
 export async function GET() {
-  const session = await auth();
-  if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const user = await getSessionUser();
 
   const rows = await db
     .select({
@@ -20,6 +26,7 @@ export async function GET() {
     })
     .from(kbArticles)
     .leftJoin(kbCategories, eq(kbCategories.id, kbArticles.categoryId))
+    .where(inArray(kbArticles.visibility, visibleTo(user)))
     .limit(2000);
 
   const headers = ["Title", "Status", "Visibility", "Category", "Updated At"];

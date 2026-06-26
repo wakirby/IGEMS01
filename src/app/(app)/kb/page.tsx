@@ -1,13 +1,20 @@
 import { getSessionUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { kbArticles, kbCategories } from "@/lib/db/schema";
-import { eq, and, like, or } from "drizzle-orm";
+import { eq, and, inArray } from "drizzle-orm";
 import { KbTable } from "@/components/kb/KbTable";
 import { Card, CardHeader, CardBody } from "@/components/ui/Card";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { isItStaff } from "@/lib/auth/scope";
+import { isItStaff, isSupervisor } from "@/lib/auth/scope";
 import type { ContentStatus } from "@/lib/types";
+
+/** Return the visibility values the current user may see. */
+function visibleTo(user: Awaited<ReturnType<typeof getSessionUser>>): string[] {
+  if (isItStaff(user)) return ["All Staff", "Supervisors+", "IT Only"];
+  if (isSupervisor(user)) return ["All Staff", "Supervisors+"];
+  return ["All Staff"];
+}
 
 export default async function KbPage({
   searchParams,
@@ -21,6 +28,7 @@ export default async function KbPage({
   if (params.status) conditions.push(eq(kbArticles.status, params.status as "draft" | "active" | "archive"));
   else conditions.push(eq(kbArticles.status, "active"));
   if (params.category) conditions.push(eq(kbArticles.categoryId, Number(params.category)));
+  conditions.push(inArray(kbArticles.visibility, visibleTo(user)));
 
   const rows = await db
     .select({

@@ -4,7 +4,7 @@ import { employees, userRoleAssignments } from "@/lib/db/schema";
 import { eq, max } from "drizzle-orm";
 
 export async function GET() {
-  if (process.env.AUTH_DEV_MODE !== "true") {
+  if (process.env.AUTH_DEV_MODE !== "true" || process.env.NODE_ENV === "production") {
     return NextResponse.json({ error: "Not available" }, { status: 404 });
   }
 
