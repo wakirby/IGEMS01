@@ -11,6 +11,16 @@ const transport = nodemailer.createTransport({
   },
 });
 
+/** Escape user-controlled values before interpolating into email HTML. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 interface SendEmailParams {
   to: string | string[];
   subject: string;
@@ -47,11 +57,14 @@ export async function sendTicketCreatedEmail(opts: {
   subject: string;
   submitter: string;
 }): Promise<void> {
+  const submitter = escapeHtml(opts.submitter);
+  const subject = escapeHtml(opts.subject);
+  const ticketNumber = escapeHtml(opts.ticketNumber);
   await dispatchEmail({
     to: opts.to,
     subject: `New ticket submitted: ${opts.ticketNumber}`,
-    html: `<p>A new ticket has been submitted by <strong>${opts.submitter}</strong>.</p>
-<p><strong>${opts.ticketNumber}</strong> — ${opts.subject}</p>
+    html: `<p>A new ticket has been submitted by <strong>${submitter}</strong>.</p>
+<p><strong>${ticketNumber}</strong> — ${subject}</p>
 <p>Please log in to IGEMS to view and action this ticket.</p>`,
     text: `New ticket ${opts.ticketNumber} — ${opts.subject} — submitted by ${opts.submitter}.`,
   });
@@ -63,10 +76,13 @@ export async function sendTicketAssignedEmail(opts: {
   subject: string;
   assignee: string;
 }): Promise<void> {
+  const ticketNumber = escapeHtml(opts.ticketNumber);
+  const subject = escapeHtml(opts.subject);
+  const assignee = escapeHtml(opts.assignee);
   await dispatchEmail({
     to: opts.to,
     subject: `Your ticket has been assigned: ${opts.ticketNumber}`,
-    html: `<p>Your ticket <strong>${opts.ticketNumber}</strong> — ${opts.subject} has been assigned to <strong>${opts.assignee}</strong>.</p>`,
+    html: `<p>Your ticket <strong>${ticketNumber}</strong> — ${subject} has been assigned to <strong>${assignee}</strong>.</p>`,
     text: `Ticket ${opts.ticketNumber} assigned to ${opts.assignee}.`,
   });
 }
@@ -77,10 +93,13 @@ export async function sendTicketCommentEmail(opts: {
   subject: string;
   author: string;
 }): Promise<void> {
+  const author = escapeHtml(opts.author);
+  const ticketNumber = escapeHtml(opts.ticketNumber);
+  const subject = escapeHtml(opts.subject);
   await dispatchEmail({
     to: opts.to,
     subject: `New comment on ticket: ${opts.ticketNumber}`,
-    html: `<p><strong>${opts.author}</strong> has added a comment to ticket <strong>${opts.ticketNumber}</strong> — ${opts.subject}.</p>`,
+    html: `<p><strong>${author}</strong> has added a comment to ticket <strong>${ticketNumber}</strong> — ${subject}.</p>`,
     text: `New comment on ticket ${opts.ticketNumber} by ${opts.author}.`,
   });
 }
