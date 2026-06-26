@@ -15,13 +15,14 @@ export async function createAsset(formData: FormData): Promise<void> {
 
   const parsed = createAssetSchema.safeParse({
     assetTag: formData.get("assetTag"),
-    name: formData.get("name"),
-    assetTypeId: formData.get("assetTypeId"),
-    manufacturer: formData.get("manufacturer") || undefined,
+    equipmentCatalogId: formData.get("equipmentCatalogId"),
+    make: formData.get("make") || undefined,
     model: formData.get("model") || undefined,
     serialNumber: formData.get("serialNumber") || undefined,
-    purchasedAt: formData.get("purchasedAt") || undefined,
-    warrantyExpiresAt: formData.get("warrantyExpiresAt") || undefined,
+    locationId: formData.get("locationId") || undefined,
+    isRemote: formData.get("isRemote") === "true",
+    purchaseDate: formData.get("purchaseDate") || undefined,
+    warrantyExpires: formData.get("warrantyExpires") || undefined,
     notes: formData.get("notes") || undefined,
   });
 
@@ -29,13 +30,14 @@ export async function createAsset(formData: FormData): Promise<void> {
 
   const [result] = await db.insert(assets).values({
     assetTag: parsed.data.assetTag,
-    name: parsed.data.name,
-    assetTypeId: parsed.data.assetTypeId,
-    manufacturer: parsed.data.manufacturer,
+    equipmentCatalogId: parsed.data.equipmentCatalogId,
+    make: parsed.data.make,
     model: parsed.data.model,
     serialNumber: parsed.data.serialNumber,
-    purchasedAt: parsed.data.purchasedAt ? new Date(parsed.data.purchasedAt) : undefined,
-    warrantyExpiresAt: parsed.data.warrantyExpiresAt ? new Date(parsed.data.warrantyExpiresAt) : undefined,
+    locationId: parsed.data.locationId,
+    isRemote: parsed.data.isRemote ? 1 : 0,
+    purchaseDate: parsed.data.purchaseDate,
+    warrantyExpires: parsed.data.warrantyExpires,
     notes: parsed.data.notes,
     status: "Available",
   });
@@ -51,7 +53,8 @@ export async function assignAsset(formData: FormData): Promise<{ ok: boolean; er
   const parsed = assignAssetSchema.safeParse({
     assetId: formData.get("assetId"),
     employeeId: formData.get("employeeId"),
-    assignedAt: formData.get("assignedAt") || undefined,
+    isRemoteDeployment: formData.get("isRemoteDeployment") === "true",
+    remoteLocationNotes: formData.get("remoteLocationNotes") || undefined,
     notes: formData.get("notes") || undefined,
   });
 
@@ -60,7 +63,10 @@ export async function assignAsset(formData: FormData): Promise<{ ok: boolean; er
   await db.insert(assetAssignments).values({
     assetId: parsed.data.assetId,
     employeeId: parsed.data.employeeId,
-    assignedDate: parsed.data.assignedAt ? String(parsed.data.assignedAt) : new Date().toISOString().slice(0, 10),
+    assignedBy: user.id,
+    assignedDate: new Date().toISOString().slice(0, 10),
+    isRemoteDeployment: parsed.data.isRemoteDeployment ? 1 : 0,
+    remoteLocationNotes: parsed.data.remoteLocationNotes,
     notes: parsed.data.notes,
   });
 
@@ -75,21 +81,25 @@ export async function returnAsset(formData: FormData): Promise<{ ok: boolean; er
 
   const parsed = returnAssetSchema.safeParse({
     assignmentId: formData.get("assignmentId"),
-    assetId: formData.get("assetId"),
-    returnedAt: formData.get("returnedAt") || undefined,
-    condition: formData.get("condition") || undefined,
   });
 
   if (!parsed.success) return { ok: false, error: "Invalid input" };
 
+  const [assignment] = await db
+    .select({ assetId: assetAssignments.assetId })
+    .from(assetAssignments)
+    .where(eq(assetAssignments.id, parsed.data.assignmentId))
+    .limit(1);
+
+  if (!assignment) return { ok: false, error: "Assignment not found" };
+
   await db.update(assetAssignments).set({
-    returnedDate: parsed.data.returnedAt ? String(parsed.data.returnedAt) : new Date().toISOString().slice(0, 10),
-    notes: parsed.data.condition ?? undefined,
+    returnedDate: new Date().toISOString().slice(0, 10),
   }).where(eq(assetAssignments.id, parsed.data.assignmentId));
 
-  await db.update(assets).set({ status: "Available" }).where(eq(assets.id, parsed.data.assetId));
+  await db.update(assets).set({ status: "Available" }).where(eq(assets.id, assignment.assetId));
 
-  revalidatePath(`/assets/${parsed.data.assetId}`);
+  revalidatePath(`/assets/${assignment.assetId}`);
   return { ok: true };
 }
 
