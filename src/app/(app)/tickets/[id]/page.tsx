@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
-import { isItStaff } from "@/lib/auth/scope";
+import { isItStaff, ticketScope } from "@/lib/auth/scope";
 import { db } from "@/lib/db";
 import {
   tickets, ticketComments, ticketCategories, ticketPriorities,
   ticketStatuses, employees, ticketAssignments,
 } from "@/lib/db/schema";
-import { eq, inArray } from "drizzle-orm";
+import { eq, inArray, and } from "drizzle-orm";
 import { TicketDetail } from "@/components/tickets/TicketDetail";
 import { TicketCommentList } from "@/components/tickets/TicketCommentList";
 import { TicketCommentForm } from "@/components/tickets/TicketCommentForm";
@@ -22,6 +22,8 @@ export default async function TicketDetailPage({
 }) {
   const { id } = await params;
   const user = await getSessionUser();
+  const scope = ticketScope(user);
+  const idCondition = eq(tickets.id, Number(id));
 
   const [t] = await db
     .select({
@@ -42,7 +44,7 @@ export default async function TicketDetailPage({
       resolvedAt: tickets.resolvedAt,
     })
     .from(tickets)
-    .where(eq(tickets.id, Number(id)))
+    .where(scope ? and(idCondition, scope) : idCondition)
     .limit(1);
 
   if (!t) notFound();

@@ -3,10 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
-import { isItStaff } from "@/lib/auth/scope";
+import { isItStaff, ticketScope } from "@/lib/auth/scope";
 import { db } from "@/lib/db";
 import { tickets, ticketComments, ticketAssignments, employees } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { generateTicketNumber, computeStatusTransition } from "@/lib/tickets";
 import { notify, widgetNotify } from "@/lib/notifications";
 import { auditLog } from "@/lib/audit";
@@ -90,10 +90,17 @@ export async function addComment(formData: FormData): Promise<{ ok: boolean; err
 
   if (!parsed.success) return { ok: false, error: "Invalid input" };
 
+  // Only IT staff may post internal comments.
+  const isInternal = parsed.data.isInternal && isItStaff(user);
+
+  // Scope: the user must be permitted to see this ticket before commenting.
+  const scope = ticketScope(user);
+  const idCondition = eq(tickets.id, parsed.data.ticketId);
+
   const [ticket] = await db
     .select({ submitterId: tickets.submitterId, firstResponseAt: tickets.firstResponseAt })
     .from(tickets)
-    .where(eq(tickets.id, parsed.data.ticketId))
+    .where(scope ? and(idCondition, scope) : idCondition)
     .limit(1);
 
   if (!ticket) return { ok: false, error: "Ticket not found" };
@@ -102,7 +109,7 @@ export async function addComment(formData: FormData): Promise<{ ok: boolean; err
     ticketId: parsed.data.ticketId,
     authorId: user.id,
     body: parsed.data.body,
-    isInternal: parsed.data.isInternal ? 1 : 0,
+    isInternal: isInternal ? 1 : 0,
   });
 
   // Stamp firstResponseAt if this is the first IT staff comment and the submitter is different
@@ -137,6 +144,7 @@ export async function addComment(formData: FormData): Promise<{ ok: boolean; err
 
 export async function changeStatus(formData: FormData): Promise<{ ok: boolean; error?: string }> {
   const user = await getSessionUser();
+  if (!isItStaff(user)) return { ok: false, error: "Forbidden" };
 
   const parsed = changeStatusSchema.safeParse({
     ticketId: formData.get("ticketId"),
