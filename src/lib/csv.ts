@@ -5,7 +5,14 @@
 
 /** Escape a single cell value for CSV output. */
 function escapeCell(value: unknown): string {
-  const str = value == null ? "" : String(value);
+  let str = value == null ? "" : String(value);
+
+  // CSV injection defense: prefix cells that begin with a formula trigger so
+  // spreadsheet apps treat them as text, not executable formulas.
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = "'" + str;
+  }
+
   // Wrap in quotes if the value contains a comma, quote, or newline
   if (str.includes('"') || str.includes(",") || str.includes("\n")) {
     return `"${str.replace(/"/g, '""')}"`;
@@ -14,18 +21,13 @@ function escapeCell(value: unknown): string {
 }
 
 /**
- * Serialize an array of records to a CSV string.
+ * Serialize a header row plus data rows to a CSV string.
  * @param headers Column headers in display order.
- * @param rows Each row is a record whose keys match `headers`.
+ * @param rows Each row is an array of cell values in the same order as `headers`.
  */
-export function toCsv(
-  headers: string[],
-  rows: Record<string, unknown>[]
-): string {
+export function toCsv(headers: string[], rows: unknown[][]): string {
   const headerLine = headers.map(escapeCell).join(",");
-  const dataLines = rows.map((row) =>
-    headers.map((h) => escapeCell(row[h])).join(",")
-  );
+  const dataLines = rows.map((row) => row.map(escapeCell).join(","));
   return [headerLine, ...dataLines].join("\r\n");
 }
 
