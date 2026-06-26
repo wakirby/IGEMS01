@@ -6,7 +6,9 @@ import { toCsv, csvResponse } from "@/lib/csv";
 import { formatDateTime } from "@/lib/format";
 import { isItStaff, isSupervisor } from "@/lib/auth/scope";
 
-function visibleTo(user: Awaited<ReturnType<typeof getSessionUser>>): string[] {
+type KbVisibility = "All Staff" | "Supervisors+" | "IT Only";
+
+function visibleTo(user: Awaited<ReturnType<typeof getSessionUser>>): KbVisibility[] {
   if (isItStaff(user)) return ["All Staff", "Supervisors+", "IT Only"];
   if (isSupervisor(user)) return ["All Staff", "Supervisors+"];
   return ["All Staff"];

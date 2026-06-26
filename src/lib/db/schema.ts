@@ -880,3 +880,22 @@ export const governanceSharedFolders = mysqlTable(
     ),
   ]
 );
+
+// ---------------------------------------------------------------------------
+// Company settings
+// ---------------------------------------------------------------------------
+
+export const companySettings = mysqlTable(
+  "company_settings",
+  {
+    id: int("id", { unsigned: true }).autoincrement().primaryKey(),
+    settingKey: varchar("setting_key", { length: 100 }).notNull(),
+    settingValue: text("setting_value"),
+    updatedBy: int("updated_by", { unsigned: true }),
+    updatedAt: timestamp("updated_at")
+      .default(sql`CURRENT_TIMESTAMP`)
+      .onUpdateNow()
+      .notNull(),
+  },
+  (t) => [uniqueIndex("company_settings_key_unique").on(t.settingKey)]
+);

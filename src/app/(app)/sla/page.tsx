@@ -1,7 +1,7 @@
 import { requireRole } from "@/lib/auth/session";
 import { db } from "@/lib/db";
-import { tickets } from "@/lib/db/schema";
-import { inArray, count } from "drizzle-orm";
+import { tickets, slaPolicies, ticketPriorities } from "@/lib/db/schema";
+import { inArray, eq } from "drizzle-orm";
 import { SlaBreachTable } from "@/components/sla/SlaBreachTable";
 import { SlaStatusChart } from "@/components/sla/SlaStatusChart";
 import { Card, CardHeader, CardBody } from "@/components/ui/Card";
@@ -11,6 +11,26 @@ import type { SlaState, TicketStatus, Priority } from "@/lib/types";
 
 export default async function SlaPage() {
   await requireRole(ROLE_IT_STAFF);
+
+  // Load per-priority SLA targets from the database
+  const policies = await db
+    .select({
+      priorityId: slaPolicies.priorityId,
+      responseHours: slaPolicies.responseHours,
+      resolutionHours: slaPolicies.resolutionHours,
+    })
+    .from(slaPolicies)
+    .where(eq(slaPolicies.isActive, 1));
+
+  // Build a map: priorityId → { responseHours, resolutionHours }
+  const policyMap: Record<number, { responseHours: number; resolutionHours: number }> = {};
+  for (const p of policies) {
+    policyMap[p.priorityId ?? 0] = {
+      responseHours: Number(p.responseHours),
+      resolutionHours: Number(p.resolutionHours),
+    };
+  }
+  const defaultPolicy = { responseHours: 4, resolutionHours: 24 };
 
   // Load open tickets to compute SLA state
   const openTickets = await db
@@ -37,12 +57,13 @@ export default async function SlaPage() {
   const priorityMap: Record<number, Priority> = { 1: "low", 2: "medium", 3: "high", 4: "critical" };
 
   const computed = openTickets.map((t) => {
+    const policy = policyMap[t.priorityId ?? 0] ?? defaultPolicy;
     const slaResult = computeSla({
       createdAt: t.createdAt as Date,
       slaPauseMinutes: t.slaPauseMinutes ?? 0,
       delayedAt: t.delayedAt as Date | null,
-      responseHours: 4,
-      resolutionHours: 24,
+      responseHours: policy.responseHours,
+      resolutionHours: policy.resolutionHours,
       firstResponseAt: t.firstResponseAt as Date | null,
       resolvedAt: t.resolvedAt as Date | null,
     });

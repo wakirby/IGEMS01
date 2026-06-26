@@ -63,6 +63,11 @@ const IconTable = () => (
     <path fillRule="evenodd" d="M5 4a3 3 0 00-3 3v6a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H5zm-1 9v-1h5v2H5a1 1 0 01-1-1zm7 1h4a1 1 0 001-1v-1h-5v2zm0-4h5V8h-5v2zM9 8H4v2h5V8z" clipRule="evenodd" />
   </svg>
 );
+const IconSetup = () => (
+  <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
+    <path fillRule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm2 0v10h10V5H5zm2 2h6v2H7V7zm0 4h6v2H7v-2z" clipRule="evenodd" />
+  </svg>
+);
 
 const NAV_SECTIONS: NavSection[] = [
   {
@@ -97,6 +102,7 @@ const NAV_SECTIONS: NavSection[] = [
       { href: "/governance", label: "Governance", icon: <IconShield />, minRole: 4 },
       { href: "/admin", label: "System Admin", icon: <IconCog />, minRole: 5 },
       { href: "/admin/lookups", label: "Lookup Tables", icon: <IconTable />, minRole: 5 },
+      { href: "/admin/setup", label: "Company Setup", icon: <IconSetup />, minRole: 5 },
     ],
   },
 ];

@@ -9,8 +9,10 @@ import { Button } from "@/components/ui/Button";
 import { isItStaff, isSupervisor } from "@/lib/auth/scope";
 import type { ContentStatus } from "@/lib/types";
 
+type KbVisibility = "All Staff" | "Supervisors+" | "IT Only";
+
 /** Return the visibility values the current user may see. */
-function visibleTo(user: Awaited<ReturnType<typeof getSessionUser>>): string[] {
+function visibleTo(user: Awaited<ReturnType<typeof getSessionUser>>): KbVisibility[] {
   if (isItStaff(user)) return ["All Staff", "Supervisors+", "IT Only"];
   if (isSupervisor(user)) return ["All Staff", "Supervisors+"];
   return ["All Staff"];
