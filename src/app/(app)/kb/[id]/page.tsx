@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { isItStaff } from "@/lib/auth/scope";
+import { ROLE_SUPERVISOR, ROLE_IT_STAFF } from "@/lib/constants";
 import { db } from "@/lib/db";
 import { kbArticles, kbCategories, kbKeywords } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
@@ -32,6 +33,15 @@ export default async function KbArticlePage({
     .limit(1);
 
   if (!article) notFound();
+
+  // Enforce article visibility against the viewer's role.
+  const minRoleForVisibility =
+    article.visibility === "IT Only"
+      ? ROLE_IT_STAFF
+      : article.visibility === "Supervisors+"
+        ? ROLE_SUPERVISOR
+        : 1;
+  if (user.maxRoleId < minRoleForVisibility) notFound();
 
   const [cat] = await db.select({ name: kbCategories.name }).from(kbCategories).where(eq(kbCategories.id, article.categoryId ?? 0)).limit(1);
 
