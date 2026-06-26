@@ -1,6 +1,10 @@
-import { auth } from "./auth";
+import NextAuth from "next-auth";
+import { authConfig } from "./auth.config";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+
+// Edge-safe auth instance — uses authConfig only (no database imports).
+const { auth } = NextAuth(authConfig);
 
 // Public paths — no authentication required
 const PUBLIC_PATHS = ["/login", "/api/auth"];

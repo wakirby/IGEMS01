@@ -1,6 +1,6 @@
 import NextAuth from "next-auth";
-import MicrosoftEntraID from "next-auth/providers/microsoft-entra-id";
 import Credentials from "next-auth/providers/credentials";
+import { authConfig } from "@/auth.config";
 import { db } from "@/lib/db";
 import { employees, userRoleAssignments } from "@/lib/db/schema";
 import { eq, sql } from "drizzle-orm";
@@ -14,12 +14,9 @@ declare module "next-auth" {
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  ...authConfig,
   providers: [
-    MicrosoftEntraID({
-      clientId: process.env.AUTH_MICROSOFT_ENTRA_ID_ID!,
-      clientSecret: process.env.AUTH_MICROSOFT_ENTRA_ID_SECRET!,
-      issuer: process.env.AUTH_MICROSOFT_ENTRA_ID_ISSUER!,
-    }),
+    ...authConfig.providers,
     // Dev credentials bypass — only active when AUTH_DEV_MODE=true
     ...(process.env.AUTH_DEV_MODE === "true"
       ? [
@@ -50,13 +47,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
 
   callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        // First sign-in: resolve employee record from Entra Object ID or email
-        token.employeeId = user.id;
-      }
-      return token;
-    },
+    ...authConfig.callbacks,
 
     async session({ session, token }) {
       // Load employee + max role from DB on every session refresh
@@ -127,10 +118,4 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return session;
     },
   },
-
-  pages: {
-    signIn: "/login",
-  },
-
-  secret: process.env.AUTH_SECRET,
 });

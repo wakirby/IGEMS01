@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { ticketCategories, ticketPriorities } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { TicketForm } from "@/components/tickets/TicketForm";
-import { createTicket } from "./actions";
+import { createTicket } from "../actions";
 import type { Priority } from "@/lib/types";
 
 export default async function NewTicketPage() {
