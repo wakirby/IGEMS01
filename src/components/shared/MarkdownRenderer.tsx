@@ -20,6 +20,17 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
   );
 }
 
+/**
+ * Allow only safe link targets: http(s), mailto, and relative/anchor paths.
+ * Blocks javascript:, data:, vbscript:, etc. to prevent XSS via Markdown links.
+ */
+function isSafeHref(href: string): boolean {
+  const trimmed = href.trim();
+  // Relative paths and anchors are safe.
+  if (/^(\/|#|\.\/|\.\.\/)/.test(trimmed)) return true;
+  return /^(https?:|mailto:)/i.test(trimmed);
+}
+
 function parseMarkdown(md: string): string {
   let html = md
     // Escape existing HTML
@@ -38,10 +49,15 @@ function parseMarkdown(md: string): string {
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     // Inline code
     .replace(/`([^`]+)`/g, '<code style="font-family:var(--font-mono);background:var(--color-surface-elevated);padding:0.1em 0.3em;border-radius:var(--radius-sm)">$1</code>')
-    // Links — external links get noreferrer
+    // Links — external links get noreferrer; unsafe schemes are stripped
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, text, href) => {
-      const isExternal = href.startsWith("http");
-      return `<a href="${href}" style="color:var(--color-primary)"${isExternal ? ' rel="noreferrer noopener" target="_blank"' : ""}>${text}</a>`;
+      if (!isSafeHref(href)) {
+        // Drop the link, keep the text so content is not lost.
+        return text;
+      }
+      const isExternal = /^https?:/i.test(href);
+      const safeHref = href.replace(/"/g, "%22");
+      return `<a href="${safeHref}" style="color:var(--color-primary)"${isExternal ? ' rel="noreferrer noopener" target="_blank"' : ""}>${text}</a>`;
     })
     // Unordered lists
     .replace(/^\s*[-*] (.+)$/gm, "<li>$1</li>")
