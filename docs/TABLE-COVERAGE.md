@@ -6,7 +6,7 @@ This document explains how database tables are surfaced in the web interface.
 
 ## Direct Lookup/Admin Tables
 
-These tables are shown on `/admin/lookups` for IT Admin users:
+These tables are editable on `/admin/lookups` for IT Admin users. The UI supports create, update, and deactivate actions. Deactivate sets `is_active = 0` so existing references are preserved.
 
 - `ticket_categories`
 - `ticket_priorities`

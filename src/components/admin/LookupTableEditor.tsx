@@ -10,7 +10,7 @@ import { Modal } from "@/components/ui/Modal";
 
 export interface LookupTableEditorProps {
   tableKey: string;
-  columns: { key: string; label: string; type: "text" | "number" | "boolean" }[];
+  columns: { key: string; label: string; type: "text" | "number" | "boolean"; required?: boolean }[];
   rows: Record<string, unknown>[];
   createAction: (formData: FormData) => Promise<void>;
   updateAction: (id: string, formData: FormData) => Promise<void>;
@@ -54,6 +54,7 @@ export function LookupTableEditor({
           name={col.key}
           label={col.label}
           type={col.type === "boolean" ? "select" : col.type === "number" ? "number" : "text"}
+          required={col.required}
           defaultValue={row ? String(row[col.key] ?? "") : ""}
           options={col.type === "boolean" ? [{ value: "1", label: "Yes" }, { value: "0", label: "No" }] : undefined}
         />
@@ -81,12 +82,14 @@ export function LookupTableEditor({
             {rows.map((row) => (
               <TableRow key={String(row.id)}>
                 {columns.map((c) => (
-                  <TableCell key={c.key}>{String(row[c.key] ?? "")}</TableCell>
+                  <TableCell key={c.key}>
+                    {c.type === "boolean" ? (Number(row[c.key]) === 1 ? "Yes" : "No") : String(row[c.key] ?? "")}
+                  </TableCell>
                 ))}
                 <TableCell>
                   <div className="flex gap-[var(--space-2)]">
                     <Button variant="ghost" size="sm" onClick={() => setEditRow(row)}>Edit</Button>
-                    <Button variant="danger" size="sm" onClick={() => setDeleteId(String(row.id))}>Delete</Button>
+                    <Button variant="danger" size="sm" onClick={() => setDeleteId(String(row.id))}>Deactivate</Button>
                   </div>
                 </TableCell>
               </TableRow>
@@ -109,8 +112,8 @@ export function LookupTableEditor({
 
       <ConfirmDialog
         open={!!deleteId}
-        title="Delete row"
-        message="Are you sure you want to delete this row? This action cannot be undone."
+        title="Deactivate row"
+        message="Are you sure you want to deactivate this row? Existing records that reference it will be preserved."
         destructive
         onConfirm={handleDelete}
         onCancel={() => setDeleteId(null)}
