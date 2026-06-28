@@ -26,6 +26,12 @@ export const authConfig = {
       }
       return token;
     },
+    async session({ session, token }) {
+      if (token.employeeId && session.user) {
+        (session.user as unknown as { id?: string }).id = String(token.employeeId);
+      }
+      return session;
+    },
   },
 
   pages: {
