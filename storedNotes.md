@@ -22,6 +22,7 @@ It should stay in this project folder and should not be moved into global Codex 
 - GitHub remote: `origin` -> `https://github.com/wakirby/IGEMS01.git`
 - GitHub CLI auth at note creation: authenticated as `wakirby`
 - Tracking issue: `#1` Use project-local `storedNotes.md` for iGems resume and restart workflow
+- Deployment issue: `#2` Document production deployment and first-admin bootstrap
 
 ## Recent Work Summary
 
@@ -32,6 +33,16 @@ Recent commits on this project indicate completed work around:
 - Company Setup page with company info and live SLA targets.
 - Documentation cleanup across `PLAN.md`, `IMPROVE.md`, and review notes.
 - Cleanup of duplicate or unused imports in auth and knowledge-base export code.
+- Deployment preparation documentation in `README.md`, `DEPLOYMENT.md`, and `docs/GO-LIVE-CHECKLIST.md`.
+
+## Deployment Notes
+
+- This is a Next.js/Node application, not a PHP app that Apache serves directly from WAMP `www`.
+- WAMP MariaDB on this workstation is listening on port `3307`.
+- Production should run with `AUTH_DEV_MODE=false`.
+- `npm run build` passes when `AUTH_DEV_MODE=false`.
+- First production setup still requires database table creation, stable reference rows, and first IT Admin bootstrap before normal administration can happen through the UI.
+- Deployment tracking issue: https://github.com/wakirby/IGEMS01/issues/2
 
 ## Open Workflow Item
 
