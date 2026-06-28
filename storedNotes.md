@@ -19,8 +19,9 @@ It should stay in this project folder and should not be moved into global Codex 
 - Project path: `C:\wamp64\www\igems01`
 - Branch: `master`
 - Working tree at note creation: clean
-- GitHub remote at note creation: none configured
-- GitHub CLI auth at note creation: authenticated as `wakirby`, but issue creation is unavailable until a GitHub remote is added.
+- GitHub remote: `origin` -> `https://github.com/wakirby/IGEMS01.git`
+- GitHub CLI auth at note creation: authenticated as `wakirby`
+- Tracking issue: `#1` Use project-local `storedNotes.md` for iGems resume and restart workflow
 
 ## Recent Work Summary
 
@@ -36,6 +37,10 @@ Recent commits on this project indicate completed work around:
 
 Wayne requested that project restart notes live in `storedNotes.md` in the project folder, while `/resume` and `/restart` remain global commands.
 
+GitHub tracking:
+
+- Issue: https://github.com/wakirby/IGEMS01/issues/1
+
 Expected behavior:
 
 - Future `/resume` use in this project reads this file first.
@@ -48,7 +53,9 @@ Validation plan:
 - On `/resume`, read this file before making project changes.
 - On `/restart`, update this file with current branch, repo status, recent work, blockers, and next steps.
 
-## Issue Draft
+## Issue Record
+
+Issue: https://github.com/wakirby/IGEMS01/issues/1
 
 Title: Use project-local storedNotes.md for iGems resume and restart workflow
 
